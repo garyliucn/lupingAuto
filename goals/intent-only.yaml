@@ -1,0 +1,6 @@
+goal: 完成注册
+
+maxSteps: 15
+slowMo: 150
+startWait: 800
+tailWait: 2500

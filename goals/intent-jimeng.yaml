@@ -1,0 +1,6 @@
+goal: 打开即梦生成一个赛车图片
+
+maxSteps: 20
+slowMo: 200
+startWait: 2000
+tailWait: 3000

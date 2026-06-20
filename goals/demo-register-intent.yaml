@@ -1,0 +1,20 @@
+url: file:///D:/AIcode/lupingAuto/demo/register.html
+goal: 完成注册
+
+effects:
+  preset: cinema
+  cursor: true
+
+visual:
+  mode: cinema
+  dof: true
+  tilt3d: true
+  maxTilt: 18
+  zoom: 1.3
+  duration: 900
+  holdMs: 300
+
+maxSteps: 15
+slowMo: 150
+startWait: 800
+tailWait: 2500

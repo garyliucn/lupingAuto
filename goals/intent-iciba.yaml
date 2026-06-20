@@ -1,0 +1,6 @@
+goal: 在词霸查询 artificial intelligence 的中文释义
+
+maxSteps: 12
+slowMo: 150
+startWait: 1500
+tailWait: 2500

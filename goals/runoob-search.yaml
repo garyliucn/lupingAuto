@@ -1,0 +1,10 @@
+url: https://www.runoob.com
+goal: 在菜鸟教程首页搜索"Python"，点击搜索结果进入 Python 教程页面并浏览
+
+data:
+  搜索词: Python
+
+maxSteps: 12
+slowMo: 180
+startWait: 2000
+tailWait: 3000

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>lupingAuto — 智能网页录屏</title>
+  <link rel="stylesheet" href="/style.css?v=4" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="bg-grid"></div>
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo">🎬</div>
+      <div>
+        <h1>lupingAuto</h1>
+        <p>说出目标，AI 自动录屏</p>
+      </div>
+    </div>
+    <div class="status-pill" id="apiStatus">
+      <span class="dot"></span>
+      <span>检测 API…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel">
+      <div class="panel-head">
+        <h2>录制配置</h2>
+        <select id="presetSelect" class="select">
+          <option value="">— 场景预设 —</option>
+        </select>
+      </div>
+
+      <form id="recordForm" novalidate>
+        <label class="field field-primary">
+          <span>你的意图 <em class="optional-hint">（必填，AI 自动选站并执行）</em></span>
+          <textarea id="goal" rows="4" placeholder="直接说你想做什么，无需填网址。例如：完成注册 / 打开即梦生成一张赛车图片 / 在词霸查 hello 的意思" required></textarea>
+        </label>
+
+        <details class="visual-details">
+          <summary>高级：指定起始网址（可选）</summary>
+          <label class="field">
+            <span>留空则由 AI 根据意图自动打开合适网站</span>
+            <input type="text" id="url" placeholder="一般不用填" autocomplete="off" />
+          </label>
+        </details>
+
+        <div class="field">
+          <div class="field-head">
+            <span>补充数据（可选，不填则由 AI 根据页面自动生成）</span>
+            <button type="button" class="btn-ghost" id="addDataRow">+ 添加字段</button>
+          </div>
+          <div id="dataRows" class="data-rows"></div>
+        </div>
+
+        <div class="field">
+          <span>特效风格</span>
+          <div id="fxPresets" class="fx-presets"></div>
+        </div>
+
+        <details class="visual-details" open>
+          <summary>镜头 & 画面效果</summary>
+          <div class="visual-grid">
+            <label class="toggle"><input type="checkbox" id="dof" checked /><span>景深模糊</span></label>
+            <label class="toggle"><input type="checkbox" id="vignette" checked /><span>暗角</span></label>
+            <label class="toggle"><input type="checkbox" id="tilt3d" checked /><span>3D 透视</span></label>
+            <label class="toggle"><input type="checkbox" id="filmGrain" checked /><span>胶片颗粒</span></label>
+            <label class="toggle"><input type="checkbox" id="transitionFlash" checked /><span>转场闪光</span></label>
+            <label class="toggle"><input type="checkbox" id="scanlines" /><span>扫描线</span></label>
+            <label class="toggle"><input type="checkbox" id="ambientParticles" /><span>环境粒子</span></label>
+            <label class="field compact">
+              <span>缩放</span>
+              <input type="range" id="zoom" min="1.05" max="1.55" step="0.01" value="1.35" />
+              <output id="zoomVal">1.35</output>
+            </label>
+            <label class="field compact">
+              <span>推进 (ms)</span>
+              <input type="number" id="duration" value="1100" min="400" max="3000" step="50" />
+            </label>
+            <label class="field compact">
+              <span>收回 (ms)</span>
+              <input type="number" id="resetDuration" value="1000" min="400" max="3000" step="50" />
+            </label>
+            <label class="field compact">
+              <span>3D 倾斜°</span>
+              <input type="range" id="maxTilt" min="0" max="35" step="1" value="22" />
+              <output id="maxTiltVal">22</output>
+            </label>
+            <label class="field compact">
+              <span>模糊强度</span>
+              <input type="number" id="blur" value="14" min="0" max="24" />
+            </label>
+          </div>
+        </details>
+
+        <details class="visual-details" open>
+          <summary>鼠标 & 点击效果</summary>
+          <div class="visual-grid">
+            <label class="toggle"><input type="checkbox" id="cursor" checked /><span>显示光标</span></label>
+            <label class="toggle"><input type="checkbox" id="cursorTrail" checked /><span>移动拖尾</span></label>
+            <label class="toggle"><input type="checkbox" id="clickRipple" checked /><span>点击涟漪</span></label>
+            <label class="toggle"><input type="checkbox" id="clickParticles" checked /><span>粒子爆发</span></label>
+            <label class="field compact">
+              <span>最大步数</span>
+              <input type="number" id="maxSteps" value="30" min="5" max="60" />
+            </label>
+          </div>
+        </details>
+
+        <div class="row-2">
+          <label class="field">
+            <span>视频文件名</span>
+            <input type="text" id="videoName" placeholder="留空自动生成" />
+          </label>
+          <label class="field">
+            <span>视口</span>
+            <div class="inline">
+              <input type="number" id="width" value="1280" min="800" max="1920" />
+              <span>×</span>
+              <input type="number" id="height" value="720" min="600" max="1080" />
+            </div>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary" id="startBtn">
+            <span class="btn-icon">▶</span> 开始录屏
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="side">
+      <section class="panel log-panel">
+        <div class="panel-head">
+          <h2>运行日志</h2>
+          <span class="job-badge" id="jobBadge">空闲</span>
+        </div>
+        <pre id="logBox" class="log-box">等待开始录屏…</pre>
+      </section>
+
+      <section class="panel video-panel">
+        <div class="panel-head">
+          <h2>录屏作品</h2>
+          <button type="button" class="btn-ghost" id="refreshVideos">刷新</button>
+        </div>
+        <div id="videoList" class="video-list"></div>
+        <div class="player-wrap" id="playerWrap" hidden>
+          <video id="player" controls playsinline></video>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="humanWaitBanner" class="human-wait-banner" hidden>
+    <div class="human-wait-inner">
+      <div class="human-wait-text">
+        <strong>⏸ 需要您手动操作</strong>
+        <p id="humanWaitMessage">请在自动打开的浏览器窗口中完成登录或验证</p>
+        <span class="human-wait-sub">完成后点击下方按钮，AI 将继续录屏</span>
+      </div>
+      <button type="button" class="btn-primary" id="humanResumeBtn">我已完成，继续录屏</button>
+    </div>
+  </div>
+
+  <script src="/app.js?v=4"></script>
+</body>
+</html>

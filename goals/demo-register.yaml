@@ -1,0 +1,36 @@
+url: file:///D:/AIcode/lupingAuto/demo/register.html
+goal: 完成用户注册，填写用户名、邮箱、密码、确认密码，点击注册按钮，直到看到注册成功提示
+
+data:
+  用户名: demouser2026
+  邮箱: demo2026@example.com
+  密码: DemoPass123!
+  确认密码: DemoPass123!
+
+# 电影级视觉 + 炫酷特效
+effects:
+  preset: cinema
+  cursor: true
+  cursorTrail: true
+  clickRipple: true
+  clickParticles: true
+  filmGrain: true
+  transitionFlash: true
+
+visual:
+  mode: cinema
+  dof: true
+  blur: 12
+  vignette: true
+  tilt3d: true
+  maxTilt: 22
+  zoom: 1.38
+  duration: 1100
+  resetDuration: 1000
+  holdMs: 420
+  easing: cubic-bezier(0.16, 1, 0.3, 1)
+
+maxSteps: 15
+slowMo: 200
+startWait: 800
+tailWait: 3000

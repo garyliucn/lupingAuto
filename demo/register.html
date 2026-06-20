@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户注册 - Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #1e3a5f, #2563eb);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 24px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; color: #111; }
+    p.sub { margin: 0 0 28px; color: #666; font-size: .95rem; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; color: #333; font-size: .9rem; }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-bottom: 18px;
+      outline: none;
+      transition: border .2s;
+    }
+    input:focus { border-color: #2563eb; }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    button:hover { background: #1d4ed8; }
+    .success {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+    .success .icon { font-size: 3rem; margin-bottom: 12px; }
+    .success h2 { color: #16a34a; margin: 0 0 8px; }
+    .success p { color: #555; }
+    .form.hidden { display: none; }
+    .login-link { text-align: center; margin-top: 20px; font-size: .9rem; color: #666; }
+    .login-link a { color: #2563eb; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="form-section">
+      <h1>创建账号</h1>
+      <p class="sub">填写以下信息完成注册</p>
+      <form id="register-form">
+        <label for="username">用户名</label>
+        <input id="username" name="username" type="text" placeholder="请输入用户名" required />
+
+        <label for="email">邮箱</label>
+        <input id="email" name="email" type="email" placeholder="name@example.com" required />
+
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" placeholder="至少 8 位" required />
+
+        <label for="confirm">确认密码</label>
+        <input id="confirm" name="confirm" type="password" placeholder="再次输入密码" required />
+
+        <button type="submit">注册</button>
+      </form>
+      <div class="login-link">已有账号？<a href="#">立即登录</a></div>
+    </div>
+
+    <div id="success-section" class="success">
+      <div class="icon">✅</div>
+      <h2>注册成功！</h2>
+      <p id="success-msg">欢迎加入，您的账号已创建完成。</p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('register-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      document.getElementById('form-section').classList.add('hidden');
+      const success = document.getElementById('success-section');
+      success.style.display = 'block';
+      document.getElementById('success-msg').textContent =
+        `欢迎，${username}！您的账号已创建完成。`;
+      document.title = '注册成功 - Demo';
+    });
+  </script>
+</body>
+</html>

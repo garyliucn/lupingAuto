@@ -1,0 +1,26 @@
+# 智能录屏目标配置示例
+# 用法: npm run record -- auto -f goals/register-example.yaml
+
+url: https://example.com
+goal: 完成用户注册流程，填写所有必填项并提交，直到看到注册成功或欢迎页面
+
+# 提供给 AI 的测试数据（按字段含义填写，AI 会自动匹配到对应输入框）
+data:
+  用户名: demo_user_001
+  邮箱: demo@example.com
+  密码: DemoPass123!
+  确认密码: DemoPass123!
+
+maxSteps: 25
+slowMo: 150
+startWait: 1500
+tailWait: 3000
+
+viewport:
+  width: 1280
+  height: 720
+
+# 可选：覆盖 .env 中的模型配置
+# llm:
+#   model: gpt-4o
+#   useVision: true

@@ -1,0 +1,32 @@
+name: 示例录屏场景
+description: 演示打开网页、点击链接、选中内容的自动跟焦录屏
+
+viewport:
+  width: 1280
+  height: 720
+
+defaults:
+  focusZoom: 1.35
+  highlight: true
+
+tailWait: 2000
+slowMo: 80
+
+actions:
+  - type: goto
+    name: 打开目标网页
+    url: https://example.com
+    wait: 1000
+
+  - type: click
+    name: 点击"更多信息"链接
+    selector: a
+    wait: 1500
+
+  - type: select
+    name: 选中页面标题文字
+    selector: h1
+    wait: 2000
+
+  - type: resetFocus
+    name: 恢复全屏视图

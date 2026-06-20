@@ -1,0 +1,10 @@
+url: https://www.baidu.com
+goal: 在百度搜索"人工智能"，点击搜索按钮，等待结果出现后点击第一条搜索结果，浏览目标页面
+
+data:
+  搜索词: 人工智能
+
+maxSteps: 12
+slowMo: 180
+startWait: 2000
+tailWait: 3000

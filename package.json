@@ -1,0 +1,26 @@
+{
+  "name": "luping-auto",
+  "version": "0.1.0",
+  "description": "智能网页录屏 - 用自然语言描述目标，AI 自动完成操作并录制",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "luping": "src/cli.js"
+  },
+  "scripts": {
+    "record": "node src/cli.js",
+    "ui": "node src/server.js",
+    "start": "node src/server.js",
+    "postinstall": "npx playwright install chromium"
+  },
+  "keywords": ["screen-recording", "playwright", "web-automation"],
+  "license": "MIT",
+  "dependencies": {
+    "@browserbasehq/stagehand": "^3.5.0",
+    "commander": "^12.1.0",
+    "openai": "^4.77.0",
+    "playwright": "^1.49.0",
+    "yaml": "^2.6.1",
+    "zod": "^3.25.0"
+  }
+}

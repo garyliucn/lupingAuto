@@ -1,0 +1,13 @@
+goal: 打开新浪首页，慢慢滚动到页面底部
+
+maxSteps: 5
+slowMo: 80
+startWait: 1500
+tailWait: 2000
+
+visual:
+  mode: cinema
+  dof: true
+  tilt3d: false
+  zoom: 1.1
+  holdMs: 200
